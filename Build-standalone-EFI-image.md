@@ -1,0 +1,52 @@
+Type these commands in the source directory:
+```
+./linguas.sh
+echo $?
+```
+```
+./bootstrap
+echo $?
+```
+```
+mkdir -p temp/inst
+```
+```
+./configure --with-platform=efi --target=x86_64 --prefix="$PWD/temp/inst"
+    --disable-werror # if failed
+echo $?
+```
+Output should looks like:
+```
+*******************************************************
+GRUB2 will be compiled with following components:
+Platform: x86_64-efi
+With devmapper support: Yes
+With memory debugging: No
+With disk cache statistics: No
+With boot time statistics: No
+efiemu runtime: No (not available on efi)
+grub-mkfont: Yes
+grub-mount: Yes
+starfield theme: Yes
+With DejaVuSans font from /usr/share/fonts/TTF/DejaVuSans.ttf
+With libzfs support: Yes
+Build-time grub-mkfont: Yes
+With unifont from /usr/share/fonts/misc/unifont.bdf
+With liblzma from -llzma (support for XZ-compressed mips images)
+With stack smashing protector: No
+*******************************************************
+```
+Then:
+```
+make
+echo $?
+```
+```
+make install
+echo $?
+```
+```
+echo "configfile \${cmdpath}/grub.cfg" > temp/grub0.cfg
+temp/inst/bin/grub-mkstandalone -O x86_64-efi --modules="part_msdos part_gpt fat btrfs exfat ext2 ntfs iso9660 udf lvm http" -o temp/grubx64.efi "boot/grub/grub.cfg=temp/grub0.cfg"
+```
+The result image file is at `temp/grubx64.efi`.
