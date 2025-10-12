@@ -49,4 +49,6 @@ echo $?
 echo "configfile \${cmdpath}/grub.cfg" > temp/grub0.cfg
 temp/inst/bin/grub-mkstandalone -O x86_64-efi --modules="part_msdos part_gpt fat btrfs exfat ext2 ntfs iso9660 udf lvm http" -o temp/grubx64.efi "boot/grub/grub.cfg=temp/grub0.cfg"
 ```
+Note that all modules are included in the embedded memdisk. The `--modules` list is to "pre-load" modules in order to find `${cmdpath}/grub.cfg`.
+
 The result image file is at `temp/grubx64.efi`.
