@@ -47,7 +47,7 @@ echo $?
 ```
 ```
 echo "configfile \${cmdpath}/grub.cfg" > temp/grub0.cfg
-temp/inst/bin/grub-mkstandalone -O x86_64-efi --modules="part_msdos part_gpt fat btrfs exfat ext2 ntfs ntfscomp iso9660 udf lvm http tftp f2fs hfs hfsplus hfspluscomp minix minix2 minix3 squash4 ufs1 ufs2 xfs zfs" -o temp/grubx64.efi "boot/grub/grub.cfg=temp/grub0.cfg"
+temp/inst/bin/grub-mkstandalone -O x86_64-efi --locales=zh_CN --compress=xz -o temp/grubx64sa.en-cn.xz.efi --modules="part_msdos part_gpt fat btrfs exfat ext2 ntfs ntfscomp iso9660 udf lvm http tftp f2fs hfs hfsplus hfspluscomp minix minix2 minix3 squash4 ufs1 ufs2 xfs zfs" "boot/grub/grub.cfg=temp/grub0.cfg"
 ```
 Note that all modules are included in the embedded memdisk. The `--modules` list is to "pre-load" modules in order to find `${cmdpath}/grub.cfg`.
 
